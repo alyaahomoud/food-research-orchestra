@@ -5,7 +5,7 @@ from pathlib import Path
 HTML = Path(__file__).with_name('index.html').read_bytes()
 USER = os.environ.get('ORCHESTRA_USER', '')
 PASSWORD = os.environ.get('ORCHESTRA_PASSWORD', '')
-READY = bool(USER and ':' not in USER and len(PASSWORD) >= 24 and PASSWORD.isascii() and USER.isascii())
+READY = bool(USER and ':' not in USER and len(PASSWORD) >= 12 and PASSWORD.isascii() and USER.isascii())
 SECURITY = [('Cache-Control','no-store, private'), ('X-Content-Type-Options','nosniff'), ('X-Frame-Options','DENY'), ('Referrer-Policy','no-referrer'), ('Content-Security-Policy', "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'"), ('Permissions-Policy','camera=(), microphone=(), geolocation=()'), ('X-Robots-Tag','noindex, nofollow, noarchive'), ('Vary','Authorization')]
 
 def authorized(header):
